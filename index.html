@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town Center Barber Shop – Virginia Beach, VA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap');
+
+  :root {
+    --black: #0f0f0f;
+    --warm-dark: #1a1410;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --mid: #6b6560;
+    --white: #ffffff;
+    --red: #8B1A1A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,8,6,0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .hero {
+    height: calc(100vh - 64px);
+    background: var(--warm-dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,8,6,0.85) 40%, rgba(139,26,26,0.15) 100%),
+      url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80') center/cover no-repeat;
+  }
+
+  .hero-stripe {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, var(--white), var(--red), var(--white), var(--red), var(--white));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8%;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 8%;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--gold);
+    padding: 1.2rem 1.8rem;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .hero-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-badge-label {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ── SERVICES ── */
+  .section {
+    padding: 80px 8%;
+  }
+
+  .section-dark {
+    background: var(--warm-dark);
+    color: var(--white);
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--mid);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .section-dark .section-sub { color: rgba(255,255,255,0.55); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .service-card {
+    background: var(--warm-dark);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover { background: #221c14; }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-image {
+    aspect-ratio: 4/5;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80') center/cover;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .why-image-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.5rem;
+    text-align: center;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .why-image-badge strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .why-image-badge span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-check {
+    width: 28px;
+    height: 28px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .why-text strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .why-text p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem;
+    border-radius: 2px;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .review-text {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .review-author {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── HOURS BANNER ── */
+  .hours-banner {
+    background: var(--gold);
+    padding: 40px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .hours-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--black);
+  }
+
+  .hours-grid {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hour-item { text-align: center; }
+
+  .hour-day {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.5);
+    margin-bottom: 0.3rem;
+  }
+
+  .hour-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--black);
+    letter-spacing: 0.05em;
+  }
+
+  .hour-closed { color: var(--red); font-weight: 700; font-size: 0.9rem; }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    background: var(--warm-dark);
+    padding: 80px 8% 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-hero-img {
+    aspect-ratio: 1;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80') center/cover;
+    border-radius: 2px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .about-text { color: var(--white); }
+
+  .about-story {
+    padding: 80px 8%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .about-story p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #3a3530;
+    margin-bottom: 1.5rem;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 0 8% 80px;
+  }
+
+  .value-card {
+    border-top: 3px solid var(--gold);
+    padding: 2rem 0;
+  }
+
+  .value-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .value-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .value-desc {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT PAGE ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 64px);
+  }
+
+  .contact-info {
+    background: var(--warm-dark);
+    padding: 80px 8%;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-text strong {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-detail-text p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  .contact-form-side {
+    background: var(--cream);
+    padding: 80px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid #d0c8bc;
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--black);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+
+  .form-group textarea { height: 110px; resize: vertical; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--gold); color: var(--black); }
+
+  .success-msg {
+    display: none;
+    background: #1a3a1a;
+    color: #7bc67e;
+    border: 1px solid #4a8a4a;
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* ── MAP EMBED ── */
+  .map-section {
+    padding: 0;
+    height: 350px;
+  }
+
+  .map-section iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(20%);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080604;
+    padding: 50px 8% 30px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-col ul li a,
+  .footer-col ul li {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .footer-bottom a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── PHONE BUTTON ── */
+  .phone-cta {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gold);
+    color: var(--black);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    cursor: pointer;
+    z-index: 99;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .phone-cta:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,168,76,0.5); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(10,8,6,0.98);
+      padding: 1.5rem 5%;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .hamburger { display: flex; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-image { display: none; }
+    .about-hero { grid-template-columns: 1fr; }
+    .about-hero-img { display: none; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hours-banner { flex-direction: column; text-align: center; }
+    .hero-badge { display: none; }
+    .footer-links { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">Town Center Barber Shop</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    <li><a href="tel:+17576712000" class="nav-cta">Call Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════ HOME ══ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Virginia Beach, Virginia · Est. in Town Center</p>
+      <h1 class="hero-title">Old School Craft.<br><em>No Shortcuts.</em></h1>
+      <p class="hero-sub">Family-owned and operated in the heart of Virginia Beach Town Center. Real barbers, honest prices, and the kind of shop where you're always welcome.</p>
+      <div class="hero-actions">
+        <a href="tel:+17576712000" class="btn-primary">📞 Call to Book: (757) 671-2000</a>
+        <a href="#" class="btn-outline" onclick="showPage('about')">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">4.7★</div>
+      <div class="hero-badge-label">Google Rated<br>148+ Reviews</div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section-dark">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Services & Pricing</h2>
+    <p class="section-sub">Straightforward cuts at prices that make sense. No surprises, no upsells — just great work.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Men's Haircut</div>
+        <div class="service-desc">Classic cut, scissor or clipper. Every client gets a hot towel finish.</div>
+        <div class="service-price">$18</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👦</div>
+        <div class="service-name">Kids' Cut</div>
+        <div class="service-desc">Patient, friendly service for boys of all ages. We're great with little ones.</div>
+        <div class="service-price">Call for price</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪖</div>
+        <div class="service-name">Military Cut</div>
+        <div class="service-desc">High and tights, regulation fades — we've done hundreds. Welcome, service members.</div>
+        <div class="service-price">Call for price</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧖</div>
+        <div class="service-name">Hot Towel Treatment</div>
+        <div class="service-desc">A signature touch included with every cut. Clean finish, sharp lines.</div>
+        <div class="service-price">Included</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section">
+    <div class="why-grid">
+      <div class="why-image">
+        <div class="why-image-badge">
+          <strong>$18</strong>
+          <span>Men's Cut</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Why Town Center</p>
+        <h2 class="section-title">A Shop That<br>Actually Cares</h2>
+        <p class="section-sub">This isn't a chain. It's a family business run by people who take pride in every cut they give.</p>
+        <ul class="why-list">
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div class="why-text">
+              <strong>Family-owned & operated</strong>
+              <p>Proprietor Pon and her team treat every client like a regular from day one.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div class="why-text">
+              <strong>Hot towel with every cut</strong>
+              <p>You're not walking out rushed. We take our time and finish the right way.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div class="why-text">
+              <strong>Walk-ins welcome</strong>
+              <p>No app required. Call ahead or just stop by — we'll work you in.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div class="why-text">
+              <strong>Great for kids & military</strong>
+              <p>Patient with the young ones, respectful of what service members need.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section section-dark">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">Real Reviews</h2>
+    <p class="section-sub">4.7 stars on Google. These are real words from real customers.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been to Great Clips, GHQ, all around the area — this is the best barbershop with the best people and the best prices. American made and grown. Support local."</p>
+        <div class="review-author">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Old school barbershop near Virginia Town Center. Proprietor Pon was delightful — attentive, engaging, and very friendly. Very pleased with my haircut, and the price was very reasonable."</p>
+        <div class="review-author">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This family-owned place is very laid back and comfortable. Brandon cut my hair and did a wonderful job. The conversations with Ms. Diane, Ms. Pon and Brandon were a fun little escape."</p>
+        <div class="review-author">— Google Reviewer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours Banner -->
+  <div class="hours-banner">
+    <h2>Walk-ins Always Welcome</h2>
+    <div class="hours-grid">
+      <div class="hour-item">
+        <div class="hour-day">Mon</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Tue</div>
+        <div class="hour-time hour-closed">Closed</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Wed</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Thu</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Fri</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Sat</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+      <div class="hour-item">
+        <div class="hour-day">Sun</div>
+        <div class="hour-time">10am–5pm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Town Center Barber Shop</div>
+        <div class="footer-tagline">Virginia Beach, VA · Old School Craft</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li>304 Horace Ave</li>
+            <li>Virginia Beach, VA 23462</li>
+            <li><a href="tel:+17576712000">(757) 671-2000</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Town Center Barber Shop. All rights reserved.</span>
+      <span>Made with ❤️ in Virginia Beach</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════ ABOUT ══ -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <div class="about-text">
+      <p class="section-label" style="margin-bottom:0.6rem">Our Story</p>
+      <h1 class="section-title" style="color:white;font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:1.2rem">A Real Barbershop<br>in the Heart of Town</h1>
+      <p style="color:rgba(255,255,255,0.6);line-height:1.8;font-size:0.95rem;max-width:480px">Town Center Barber Shop has been a community staple near Virginia Beach's Town Center district. We're a family business — and that's not a slogan, it's how we operate every single day.</p>
+    </div>
+    <div class="about-hero-img"></div>
+  </section>
+
+  <section class="about-story">
+    <p class="section-label" style="margin-bottom:0.6rem">Who We Are</p>
+    <h2 class="section-title" style="margin-bottom:1.5rem">More Than a Haircut</h2>
+    <p>Town Center Barber Shop is the kind of place people describe as a "gem." It's easy to walk past — tucked off Horace Avenue, no flashy signage. But walk in, and you'll understand immediately why customers keep coming back.</p>
+    <p>Proprietor Pon has built something rare: a shop where the conversation is as good as the cut. Her team — Ms. Diane, Brandon, and the rest — treat every chair like a living room. Whether you're in for a quick men's cut, a kid's first trim, or you're active duty military who needs it done right, you get the same quality, the same care, and the same hot towel finish that's become a signature of the shop.</p>
+    <p>At $18 for a men's cut, Town Center Barber Shop offers some of the best value in Virginia Beach. Not because they cut corners — because they believe a good haircut shouldn't cost you a week's lunch money. This is a community business, and it's priced for the community.</p>
+  </section>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <div class="value-name">Family-Run</div>
+      <p class="value-desc">This isn't a franchise with a corporate playbook. Every decision gets made by real people who care about this shop's reputation.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <div class="value-name">Community-First</div>
+      <p class="value-desc">We serve kids, working adults, and active duty military alike. Everyone gets the same level of care and respect in this chair.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <div class="value-name">Old School Standards</div>
+      <p class="value-desc">Hot towel every time. No rushing. No overselling. Just proper barbershop craft the way it was meant to be.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Town Center Barber Shop</div>
+        <div class="footer-tagline">Virginia Beach, VA · Old School Craft</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li>304 Horace Ave</li>
+            <li>Virginia Beach, VA 23462</li>
+            <li><a href="tel:+17576712000">(757) 671-2000</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Town Center Barber Shop. All rights reserved.</span>
+      <span>Made with ❤️ in Virginia Beach</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════ CONTACT ══ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-layout">
+    <!-- Info Side -->
+    <div class="contact-info">
+      <p class="section-label" style="margin-bottom:0.5rem">Get In Touch</p>
+      <h1 class="section-title" style="color:white;margin-bottom:2rem">Come See Us.<br>We're Ready.</h1>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Address</strong>
+          <p>304 Horace Ave<br>Virginia Beach, VA 23462</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Phone</strong>
+          <p><a href="tel:+17576712000" style="color:rgba(255,255,255,0.7);text-decoration:none">(757) 671-2000</a></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <strong>Hours</strong>
+          <p>Mon, Wed–Sun: 10am – 5pm<br>Tuesday: Closed</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">✂️</div>
+        <div class="contact-detail-text">
+          <strong>Walk-ins</strong>
+          <p>Walk-ins are welcome. We recommend calling ahead during busy periods.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Side -->
+    <div class="contact-form-side">
+      <p class="section-label" style="margin-bottom:0.5rem">Send a Message</p>
+      <h2 class="section-title" style="margin-bottom:0.5rem;font-size:1.8rem">Have a Question?</h2>
+      <p style="color:var(--mid);font-size:0.85rem;margin-bottom:2rem;line-height:1.6">Fill out the form and we'll get back to you. For immediate assistance, give us a call.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Doe">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="(757) 000-0000">
+      </div>
+
+      <div class="form-group">
+        <label>Service You're Interested In</label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>Men's Haircut ($18)</option>
+          <option>Kids' Haircut</option>
+          <option>Military Cut</option>
+          <option>General Question</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea id="message" placeholder="Any questions, special requests, or just want to say hey…"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">Send Message →</button>
+      <div class="success-msg" id="successMsg">✅ Message received! We'll be in touch soon. Or call us at (757) 671-2000.</div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3189.5!2d-76.14396839999999!3d36.844893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b995be56400ded%3A0x5454db05bb20acb7!2sTown%20Center%20Barber%20Shop!5e0!3m2!1sen!2sus!4v1"
+      allowfullscreen="" loading="lazy">
+    </iframe>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Town Center Barber Shop</div>
+        <div class="footer-tagline">Virginia Beach, VA · Old School Craft</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li>304 Horace Ave</li>
+            <li>Virginia Beach, VA 23462</li>
+            <li><a href="tel:+17576712000">(757) 671-2000</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Town Center Barber Shop. All rights reserved.</span>
+      <span>Made with ❤️ in Virginia Beach</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Floating Call Button -->
+<a href="tel:+17576712000" class="phone-cta" title="Call us">📞</a>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+    // Close mobile menu
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function handleSubmit() {
+    const first = document.getElementById('firstName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!first || !phone) {
+      alert('Please enter your name and phone number.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('service').value = '';
+    document.getElementById('message').value = '';
+  }
+
+  // Close mobile nav when clicking outside
+  document.addEventListener('click', function(e) {
+    const nav = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+    if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
